@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traders ChatBot: RAG Assistant &amp; Backtests · Rutuja Dhatrak</title>
+  <meta name="description" content="Case study: a RAG chatbot (sentence-transformers, FAISS, Groq LLM) over about 5,900 QA pairs, with pairs-trading and trend-following backtests and an automated evaluation suite.">
+  <meta property="og:title" content="Traders ChatBot: RAG Assistant & Backtests · Rutuja Dhatrak">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ERD%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="../"><span class="mark">RD</span>Rutuja Dhatrak</a>
+      <ul>
+        <li><a href="../#projects">Projects</a></li>
+        <li class="hide-sm"><a href="../#skills">Skills</a></li>
+        <li><a class="btn sm" href="../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="crumbs"><a href="../#projects">Projects</a> / Traders ChatBot</div>
+
+    <header class="cs-hero">
+      <h1>Traders ChatBot: a RAG Assistant with Trading Backtests</h1>
+      <p class="lead">A GenAI assistant that answers questions about George Soros's trading ideas, pairs trading and the app's own strategies. It retrieves answers from a curated knowledge base instead of guessing. It also runs two backtests on real market data and can explain your results in plain English.</p>
+      <ul class="tags">
+        <li>Python</li><li>RAG</li><li>sentence-transformers</li><li>FAISS</li><li>Groq LLM</li><li>Streamlit</li><li>pandas</li><li>statsmodels</li><li>yfinance</li><li>Plotly</li>
+      </ul>
+      <dl class="glance">
+        <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+        <div><dt>Context</dt><dd>Northeastern · course project</dd></div>
+        <div><dt>Stack</dt><dd>Python · FAISS · Groq · Streamlit</dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/rutuja6814/Traders-ChatBot">GitHub repository ↗</a></dd></div>
+      </dl>
+    </header>
+
+    <section style="padding-top:16px">
+      <div class="stats">
+        <div class="stat"><b>~5,900</b><span>QA pairs embedded and indexed in FAISS</span></div>
+        <div class="stat"><b>4.9 / 5</b><span>answer correctness with RAG, vs 3.7 without</span></div>
+        <div class="stat"><b>100%</b><span>retrieval Hit@4 on reworded questions</span></div>
+        <div class="stat"><b>8 / 8</b><span>off-topic questions correctly declined</span></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">System design</p>
+      <h2>How it works</h2>
+      <div class="diagram" role="img" aria-label="Offline: three QA datasets are cleaned and deduplicated, embedded with MiniLM, and stored in a FAISS index on disk. Online: a user question is embedded, FAISS returns the top 4 matching QA pairs, and a prompt with strict rules, recent chat, the retrieved context and optional backtest results is sent to a Groq-hosted LLM, which streams an answer with sources. The backtest pages download prices from Yahoo Finance and can pass their results to the chatbot.">
+        <svg viewBox="0 0 880 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+
+          <!-- Offline lane -->
+          <rect class="zone" x="10" y="14" width="860" height="112" rx="12"/>
+          <text x="26" y="34" class="zone-label">OFFLINE · build once, rebuild when a dataset changes</text>
+          <rect class="box" x="30" y="50" width="170" height="58" rx="8"/>
+          <text x="115" y="75" text-anchor="middle" font-size="14" font-weight="600">3 QA datasets</text>
+          <text x="115" y="94" text-anchor="middle" class="small">Soros · strategy · pairs (CSV)</text>
+          <rect class="box" x="240" y="50" width="170" height="58" rx="8"/>
+          <text x="325" y="75" text-anchor="middle" font-size="14" font-weight="600">Clean &amp; dedupe</text>
+          <text x="325" y="94" text-anchor="middle" class="small">merge repeated questions</text>
+          <rect class="box hl" x="450" y="50" width="170" height="58" rx="8"/>
+          <text x="535" y="75" text-anchor="middle" font-size="14" font-weight="600">Embed</text>
+          <text x="535" y="94" text-anchor="middle" class="small">MiniLM-L6 · normalized</text>
+          <rect class="box hl" x="660" y="50" width="190" height="58" rx="8"/>
+          <text x="755" y="75" text-anchor="middle" font-size="14" font-weight="600">FAISS index</text>
+          <text x="755" y="94" text-anchor="middle" class="small">cosine (inner product) · on disk</text>
+          <path class="arrow" d="M200 79 H238"/><path class="arrow" d="M410 79 H448"/><path class="arrow" d="M620 79 H658"/>
+
+          <!-- Online lane -->
+          <rect class="zone" x="10" y="150" width="860" height="236" rx="12"/>
+          <text x="26" y="170" class="zone-label">ONLINE · every question</text>
+          <rect class="box" x="30" y="190" width="150" height="58" rx="8"/>
+          <text x="105" y="215" text-anchor="middle" font-size="14" font-weight="600">User question</text>
+          <text x="105" y="234" text-anchor="middle" class="small">+ optional topic filter</text>
+          <rect class="box hl" x="220" y="190" width="150" height="58" rx="8"/>
+          <text x="295" y="215" text-anchor="middle" font-size="14" font-weight="600">Retrieve top 4</text>
+          <text x="295" y="234" text-anchor="middle" class="small">embed → FAISS search</text>
+          <rect class="box" x="410" y="180" width="200" height="78" rx="8"/>
+          <text x="510" y="203" text-anchor="middle" font-size="14" font-weight="600">Grounded prompt</text>
+          <text x="510" y="222" text-anchor="middle" class="small">strict rules + last 3 exchanges</text>
+          <text x="510" y="239" text-anchor="middle" class="small">+ context + backtest results</text>
+          <rect class="box hl" x="650" y="190" width="200" height="58" rx="8"/>
+          <text x="750" y="215" text-anchor="middle" font-size="14" font-weight="600">LLM on Groq</text>
+          <text x="750" y="234" text-anchor="middle" class="small">gpt-oss-20b · temp 0.2 · streamed</text>
+          <path class="arrow" d="M180 219 H218"/><path class="arrow" d="M370 219 H408"/><path class="arrow" d="M610 219 H648"/>
+          <path class="arrow" d="M755 108 C 755 140, 330 140, 300 188"/>
+
+          <rect class="box" x="650" y="296" width="200" height="58" rx="8"/>
+          <text x="750" y="321" text-anchor="middle" font-size="14" font-weight="600">Answer + sources</text>
+          <text x="750" y="340" text-anchor="middle" class="small">or a polite decline</text>
+          <path class="arrow" d="M750 248 V294"/>
+
+          <rect class="box" x="30" y="296" width="200" height="58" rx="8"/>
+          <text x="130" y="321" text-anchor="middle" font-size="14" font-weight="600">Backtest pages</text>
+          <text x="130" y="340" text-anchor="middle" class="small">Yahoo Finance prices</text>
+          <rect class="box" x="270" y="296" width="200" height="58" rx="8"/>
+          <text x="370" y="321" text-anchor="middle" font-size="14" font-weight="600">Results summary</text>
+          <text x="370" y="340" text-anchor="middle" class="small">exact numbers, opt-in toggle</text>
+          <path class="arrow" d="M230 325 H268"/>
+          <path class="arrow" d="M470 325 C 500 325, 510 300, 510 260"/>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">Evaluation</p>
+      <h2>Measured, not eyeballed</h2>
+      <div class="evalgrid">
+        <div class="panel">
+          <h3>Answer quality: RAG vs the same LLM without retrieval</h3>
+          <div class="bar-row">
+            <div class="bar-label"><span>Average correctness (1–5), with RAG</span><b>4.88</b></div>
+            <div class="bar"><span style="width:97.5%"></span></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Average correctness (1–5), no RAG</span><b>3.71</b></div>
+            <div class="bar base"><span style="width:74.2%"></span></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Answers judged correct, with RAG</span><b>100%</b></div>
+            <div class="bar"><span style="width:100%"></span></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Answers judged correct, no RAG</span><b>58%</b></div>
+            <div class="bar base"><span style="width:58.3%"></span></div>
+          </div>
+          <div class="legend"><span><i style="background:var(--accent)"></i>With retrieval</span><span><i style="background:var(--faint)"></i>Baseline (no retrieval)</span></div>
+        </div>
+        <div class="panel">
+          <h3>How the test works</h3>
+          <ul>
+            <li><b>Retrieval:</b> an LLM rewrites real questions from the dataset in new words, and I check whether FAISS still finds the original answer (Hit@1, Hit@4, MRR). All three were 1.0.</li>
+            <li><b>Answer quality:</b> an LLM judge scores each answer from 1 to 5 against the reference answer and flags contradictions. There were no contradictions.</li>
+            <li><b>Staying on topic:</b> 8 unrelated questions (recipes, sports, poems) must be declined. All 8 were.</li>
+            <li>24 questions across 8 topics. Built-in retries handle API rate limits, and results are saved to CSV and JSON.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">Engineering decisions</p>
+      <h2>What I chose, and why</h2>
+      <div class="decisions">
+        <div class="decision">
+          <div class="num">01</div>
+          <div>
+            <h3>Index whole QA pairs, and merge duplicates first</h3>
+            <p>Each question-and-answer pair becomes one document. Questions that differ only in punctuation or case are merged, and their answers are combined.</p>
+            <p class="why"><b>Why</b>Each pair is already a self-contained fact, so chunking would only split it. Merging stops the top 4 results from being the same answer four times.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <div class="num">02</div>
+          <div>
+            <h3>Exact cosine search, cached to disk</h3>
+            <p>Embeddings are normalized and stored in a FAISS inner-product index, which is equivalent to cosine similarity. The index is saved to disk and rebuilds automatically when any dataset file is newer than it.</p>
+            <p class="why"><b>Why</b>At about 5,900 documents, exact search is fast and never misses a match the way approximate search can. Caching keeps app start-up quick, and the auto-rebuild means the index never goes stale.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <div class="num">03</div>
+          <div>
+            <h3>Strict guardrails in the prompt</h3>
+            <p>The model must answer only from the retrieved context, decline anything outside it, never invent or recalculate backtest numbers, never predict "what if" outcomes, and never give financial advice. Temperature is set to 0.2.</p>
+            <p class="why"><b>Why</b>In a finance setting, a confident wrong answer is worse than "I don't know." The off-topic tests check that these rules actually hold.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <div class="num">04</div>
+          <div>
+            <h3>Let the bot explain your own results</h3>
+            <p>When you switch on "Let the bot use my latest results", the app adds a labelled summary of your latest pairs or trend backtest to the prompt, with the exact numbers.</p>
+            <p class="why"><b>Why</b>It connects the two halves of the app. You can run a strategy, then ask why it underperformed buy-and-hold, and get an answer tied to your numbers and the strategy rules.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <div class="num">05</div>
+          <div>
+            <h3>Prove that retrieval helps, with a baseline</h3>
+            <p>The evaluation script asks the same LLM the same questions without retrieval and judges both sets of answers the same way.</p>
+            <p class="why"><b>Why</b>Without a baseline, a good score could just mean the LLM already knew the answer. The gap (3.7 → 4.9) shows what retrieval adds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">Features</p>
+      <h2>Inside the app</h2>
+      <div class="features">
+        <div class="panel">
+          <h3>Ask the Bot</h3>
+          <ul>
+            <li>Answers stream word by word</li>
+            <li>A sources toggle shows which QA pairs were used</li>
+            <li>Topic filter across 8 topics</li>
+            <li>Remembers the last 3 exchanges for follow-up questions</li>
+            <li>Chat history is saved per browser and survives a refresh</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Pairs Trading</h3>
+          <ul>
+            <li>Engle-Granger cointegration test (statsmodels) on any two tickers</li>
+            <li>Hedge ratio from an OLS regression; enter at ±1.2σ of the spread, exit near the mean</li>
+            <li>Scan a sector for cointegrated pairs</li>
+            <li>Interactive Plotly charts of the spread and P&amp;L</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Trend Backtest</h3>
+          <ul>
+            <li>Soros-style trend following: moving-average crossover with a 10% trailing stop</li>
+            <li>After a stop-out, re-enters on a new 20-day high</li>
+            <li>CAGR, Sharpe ratio, max drawdown and win rate, compared with buy-and-hold</li>
+          </ul>
+        </div>
+      </div>
+      <p class="caption">Educational project. Backtests use historical prices and are not financial advice.</p>
+    </section>
+
+    <section id="repos">
+      <p class="eyebrow">Source</p>
+      <h2>Repository</h2>
+      <div class="repos">
+        <a class="repo" href="https://github.com/rutuja6814/Traders-ChatBot">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Traders-ChatBot</h3>
+          <p>Streamlit app, RAG pipeline, both backtests, the evaluation script and saved evaluation results, with full setup instructions.</p>
+          <span class="lang"><i style="background:#3572A5"></i>Python</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="next">
+      <a href="cloud-native-webapp.html">← Cloud-Native Web Application on AWS</a>
+      <a class="btn primary" href="../#contact">Get in touch</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Rutuja Dhatrak</span>
+      <span><a href="https://github.com/rutuja6814">GitHub</a> · <a href="https://www.linkedin.com/in/rutuja-dhatrak">LinkedIn</a> · <a href="mailto:dhatrak.r@northeastern.edu">Email</a></span>
+    </div>
+  </footer>
+</body>
+</html>
