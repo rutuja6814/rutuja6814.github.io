@@ -4,41 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cloud-Native Web Application on AWS · Rutuja Dhatrak</title>
-  <meta name="description" content="Case study: a REST API on AWS, built with Terraform, Packer, GitHub Actions, RDS, S3, SNS and Lambda.">
+  <meta name="description" content="Case study: a REST API on AWS with Terraform, Packer AMIs, auto scaling, zero-downtime deploys and serverless email verification.">
+  <meta property="og:title" content="Cloud-Native Web Application on AWS · Rutuja Dhatrak">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ERD%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
   <nav class="nav">
     <div class="wrap">
-      <a class="brand" href="../">Rutuja Dhatrak</a>
+      <a class="brand" href="../"><span class="mark">RD</span>Rutuja Dhatrak</a>
       <ul>
         <li><a href="../#projects">Projects</a></li>
-        <li><a href="../#skills">Skills</a></li>
-        <li><a href="../#contact">Contact</a></li>
+        <li class="hide-sm"><a href="../#skills">Skills</a></li>
+        <li><a class="btn sm" href="../#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
 
   <main class="wrap">
-    <a class="back" href="../">← All projects</a>
+    <div class="crumbs"><a href="../#projects">Projects</a> / Cloud-Native Web Application</div>
 
-    <header class="project-hero">
+    <header class="cs-hero">
       <h1>Cloud-Native Web Application on AWS</h1>
-      <p class="lead">A REST API for users, products and product images, deployed on AWS the way a production service would be. All of the infrastructure is code (Terraform), servers run from immutable images (Packer), and every merge to <code>main</code> goes through tests, an image build and a rolling deploy with no downtime. New sign-ups get a verification email from a serverless pipeline (SNS → Lambda).</p>
-      <ul class="tags" style="margin-top:18px">
+      <p class="lead">A REST API for users, products and image uploads, run on AWS the way a production service would be. All of the infrastructure is code, servers are built from immutable images, and every merge ships automatically with no downtime.</p>
+      <ul class="tags">
         <li>Terraform</li><li>AWS</li><li>Packer</li><li>GitHub Actions</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Lambda</li><li>CloudWatch</li>
       </ul>
-      <div class="stats">
-        <div class="stat"><b>3</b><span>repositories: app, infra, serverless</span></div>
-        <div class="stat"><b>9</b><span>Terraform modules</span></div>
-        <div class="stat"><b>1 → 5</b><span>EC2 instances, auto scaled on CPU</span></div>
-        <div class="stat"><b>0</b><span>downtime deploys (rolling refresh)</span></div>
-      </div>
+      <dl class="glance">
+        <div><dt>Timeline</dt><dd>Sep – Nov 2025</dd></div>
+        <div><dt>Context</dt><dd>Northeastern · Cloud Computing</dd></div>
+        <div><dt>Stack</dt><dd>Node.js · Terraform · AWS</dd></div>
+        <div><dt>Code</dt><dd><a href="#repos">3 repositories ↓</a></dd></div>
+      </dl>
     </header>
 
+    <section style="padding-top:16px">
+      <div class="stats">
+        <div class="stat"><b>9</b><span>Terraform modules for the whole environment</span></div>
+        <div class="stat"><b>1 → 5</b><span>EC2 instances, auto scaled on CPU</span></div>
+        <div class="stat"><b>0</b><span>downtime during deploys (rolling refresh)</span></div>
+        <div class="stat"><b>5</b><span>GitHub Actions workflows across 3 repos</span></div>
+      </div>
+    </section>
+
     <section>
+      <p class="eyebrow">System design</p>
       <h2>Architecture</h2>
-      <div class="diagram" role="img" aria-label="Architecture: users reach Route 53 and an HTTPS Application Load Balancer, which forwards to an EC2 Auto Scaling group in public subnets. Instances use RDS PostgreSQL in private subnets, an S3 bucket for images, and publish sign-up events to SNS, which triggers a Lambda function that sends verification email via SendGrid. CloudWatch collects logs and metrics and drives scaling alarms.">
+      <div class="diagram" role="img" aria-label="Users reach Route 53 and an HTTPS Application Load Balancer, which forwards to an EC2 Auto Scaling group in public subnets. Instances use RDS PostgreSQL in private subnets and an S3 bucket for images, and publish sign-up events to SNS, which triggers a Lambda function that sends verification email via SendGrid. CloudWatch collects logs and metrics and drives scaling alarms.">
         <svg viewBox="0 0 860 432" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -114,119 +127,118 @@
           <text x="80" y="289" text-anchor="middle" class="small">CPU alarms → scale</text>
         </svg>
       </div>
-      <p class="caption">Every AWS resource shown here (network, compute, database, storage, messaging, DNS, alarms) is created by Terraform. Nothing is clicked together in the console.</p>
+      <p class="caption">Every AWS resource shown (network, compute, database, storage, messaging, DNS, alarms) is created by Terraform. Nothing is clicked together in the console.</p>
     </section>
 
     <section>
-      <h2>The three repositories</h2>
-      <div class="repos">
-        <div class="repo">
-          <h3>webapp</h3>
-          <p>Node.js / Express REST API with Sequelize and PostgreSQL. Includes Jest + SuperTest integration tests, the Packer template for the AMI, and the deploy pipeline.</p>
-          <a class="btn" href="https://github.com/rutuja6814/webapp-fork-01">View on GitHub →</a>
+      <p class="eyebrow">Engineering decisions</p>
+      <h2>What I chose, and why</h2>
+      <div class="decisions">
+        <div class="decision">
+          <div class="num">01</div>
+          <div>
+            <h3>Immutable server images instead of configuring at boot</h3>
+            <p>Packer bakes a custom Ubuntu 24.04 AMI with the app, its dependencies, a <code>systemd</code> service and the CloudWatch agent already installed.</p>
+            <p class="why"><b>Why</b>Every instance is identical, new instances come up fast when the group scales out, and rolling back means pointing at the previous launch template version.</p>
+          </div>
         </div>
-        <div class="repo">
-          <h3>tf-aws-infra</h3>
-          <p>Terraform for the whole environment, split into modules: networking, security groups, IAM, ALB, Auto Scaling, RDS, S3, SNS, Lambda and DNS.</p>
-          <a class="btn" href="https://github.com/rutuja6814/tf-aws-infra-fork">View on GitHub →</a>
+        <div class="decision">
+          <div class="num">02</div>
+          <div>
+            <h3>Rolling instance refresh for zero-downtime deploys</h3>
+            <p>On merge, GitHub Actions creates a new launch template version and starts an Auto Scaling instance refresh with <code>MinHealthyPercentage=50</code>, then waits for it to finish.</p>
+            <p class="why"><b>Why</b>Old instances keep serving traffic until new ones pass load balancer health checks, so users never see an outage during a release.</p>
+          </div>
         </div>
-        <div class="repo">
-          <h3>serverless</h3>
-          <p>AWS Lambda function, triggered by SNS, that sends the account verification email. Deployed by its own GitHub Actions workflow.</p>
-          <a class="btn" href="https://github.com/rutuja6814/serverless-fork">View on GitHub →</a>
+        <div class="decision">
+          <div class="num">03</div>
+          <div>
+            <h3>A health check that actually checks the database</h3>
+            <p><code>/healthz</code> queries PostgreSQL and returns <code>503</code> when it can't reach it. The load balancer and the Auto Scaling group both use this check.</p>
+            <p class="why"><b>Why</b>A process can be running and still be broken. This takes unhealthy instances out of rotation and replaces them automatically.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <div class="num">04</div>
+          <div>
+            <h3>Defense in depth for the network</h3>
+            <p>RDS sits in private subnets with no public access. Security groups are chained: the internet can reach only the ALB, the ALB is the only thing that can reach the app, and only the app can reach the database. IAM roles grant each service just the S3, SNS or CloudWatch access it needs.</p>
+            <p class="why"><b>Why</b>If one layer is misconfigured, the next layer still blocks access. No credentials are stored in code; they come from GitHub secrets and Terraform variables.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <div class="num">05</div>
+          <div>
+            <h3>Asynchronous email with SNS → Lambda</h3>
+            <p>On sign-up, the API stores a one-time token (valid for 1 minute) and publishes an event to SNS. A Lambda function picks it up and emails the verification link through SendGrid.</p>
+            <p class="why"><b>Why</b>Sign-up stays fast and doesn't fail when the email provider is slow. The email service scales and deploys on its own, from its own repository.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>What I built</h2>
-      <div class="grid2">
-        <div class="panel">
-          <h3>Infrastructure as Code</h3>
-          <ul>
-            <li>VPC with public and private subnets spread across availability zones, an internet gateway and route tables</li>
-            <li>Least-privilege security groups: the ALB is open on 80/443, the app accepts traffic only from the ALB, and the database only from the app</li>
-            <li>IAM roles and instance profiles for EC2 (S3, SNS, CloudWatch) and for Lambda</li>
-            <li>CI on every PR: <code>terraform fmt -check</code> and <code>terraform validate</code></li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Scalability &amp; availability</h3>
-          <ul>
-            <li>Application Load Balancer with HTTPS (ACM certificate) and <code>/healthz</code> health checks</li>
-            <li>Auto Scaling group (1–5 instances) using ELB health checks</li>
-            <li>CloudWatch CPU alarms that drive scale-up and scale-down policies</li>
-            <li>Route 53 alias record that points the domain at the ALB</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Immutable images &amp; CD</h3>
-          <ul>
-            <li>Packer builds a custom Ubuntu 24.04 AMI with the app, its dependencies, a <code>systemd</code> service and the CloudWatch agent baked in</li>
-            <li>On merge, GitHub Actions runs the tests, builds the AMI, shares it with the demo account, creates a new launch template version and starts a <b>rolling instance refresh</b> with 50% minimum healthy, so deploys cause no downtime</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Application &amp; data</h3>
-          <ul>
-            <li>REST API for users, products and image uploads, protected with Basic Auth; passwords hashed with bcrypt</li>
-            <li>PostgreSQL on RDS in private subnets, schema managed by Sequelize migrations</li>
-            <li>Images stored in a private, encrypted S3 bucket with a lifecycle rule that moves objects to Standard-IA after 30 days</li>
-            <li>Structured logs (pino) and StatsD custom metrics shipped to CloudWatch</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Serverless email verification</h3>
-          <ul>
-            <li>On sign-up, the API creates a one-time token (expires in 1 minute) and publishes an event to SNS</li>
-            <li>SNS triggers a Lambda function (Node.js 20) that emails the verification link via SendGrid</li>
-            <li><code>GET /v1/validateEmail</code> checks the token and activates the account</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Testing</h3>
-          <ul>
-            <li>Jest + SuperTest integration tests for users, products, images, edge cases and database-down (503) behavior</li>
-            <li>Tests run against PostgreSQL in CI on every pull request; Packer templates are format-checked and validated too</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Deployment pipeline</h2>
-      <ol class="timeline">
-        <li><h3>Pull request</h3><p>Integration tests, <code>packer fmt</code>/<code>validate</code>, and <code>terraform fmt</code>/<code>validate</code> must all pass before merge.</p></li>
-        <li><h3>Merge to main</h3><p>Tests run again, then the app is packaged.</p></li>
-        <li><h3>Build image</h3><p>Packer bakes a new AMI in the dev account and shares it with the demo account.</p></li>
-        <li><h3>Update launch template</h3><p>A new launch template version is created that points to the new AMI.</p></li>
-        <li><h3>Rolling refresh</h3><p>The Auto Scaling group replaces instances a few at a time, keeping at least 50% healthy. The workflow waits until the refresh succeeds.</p></li>
+      <p class="eyebrow">Delivery</p>
+      <h2>From pull request to production</h2>
+      <ol class="pipeline">
+        <li><h3>Pull request</h3><p>Integration tests plus Packer and Terraform format/validate checks must pass</p></li>
+        <li><h3>Merge to main</h3><p>Tests run again against PostgreSQL, then the app is packaged</p></li>
+        <li><h3>Bake AMI</h3><p>Packer builds the image and shares it with the demo account</p></li>
+        <li><h3>New launch template</h3><p>A new version is created that points at the fresh AMI</p></li>
+        <li><h3>Rolling refresh</h3><p>Instances are replaced gradually, keeping at least 50% healthy</p></li>
       </ol>
     </section>
 
-    <section>
-      <h2>API overview</h2>
-      <table>
-        <thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead>
-        <tbody>
-          <tr><td><code>GET /healthz</code></td><td>Health check, also used by the ALB; returns 503 if the database is down</td></tr>
-          <tr><td><code>POST /v1/user</code></td><td>Create an account; sends a verification email</td></tr>
-          <tr><td><code>GET /v1/validateEmail</code></td><td>Verify an email address with a one-time token</td></tr>
-          <tr><td><code>GET/PUT /v1/user/:id</code></td><td>Read or update your own profile (authenticated)</td></tr>
-          <tr><td><code>POST/GET/PUT/PATCH/DELETE /v1/product</code></td><td>Product CRUD (writes are authenticated)</td></tr>
-          <tr><td><code>POST/GET/DELETE /v1/product/:id/image</code></td><td>Upload, list and delete product images stored in S3</td></tr>
-        </tbody>
-      </table>
+    <section id="repos">
+      <p class="eyebrow">Source</p>
+      <h2>The three repositories</h2>
+      <div class="repos">
+        <a class="repo" href="https://github.com/rutuja6814/webapp-fork-01">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>webapp</h3>
+          <p>Express REST API, Sequelize models and migrations, Jest + SuperTest tests, the Packer template and the deploy pipeline.</p>
+          <span class="lang"><i style="background:#f1e05a"></i>JavaScript · HCL</span>
+        </a>
+        <a class="repo" href="https://github.com/rutuja6814/tf-aws-infra-fork">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>tf-aws-infra</h3>
+          <p>Terraform for the whole environment: networking, security, IAM, ALB, Auto Scaling, RDS, S3, SNS, Lambda and DNS, with CI checks.</p>
+          <span class="lang"><i style="background:#844fba"></i>HCL</span>
+        </a>
+        <a class="repo" href="https://github.com/rutuja6814/serverless-fork">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>serverless</h3>
+          <p>Lambda function, triggered by SNS, that sends verification emails. Deployed by its own GitHub Actions workflow.</p>
+          <span class="lang"><i style="background:#f1e05a"></i>JavaScript</span>
+        </a>
+      </div>
     </section>
 
     <section>
-      <h2>What I learned</h2>
-      <p class="lead">How to design a cloud environment in layers (network, security, compute, data), and why immutable images plus rolling refreshes make deploys safe to repeat. I also learned to keep secrets out of code by passing them through GitHub Actions secrets and Terraform variables, and to scope IAM permissions to exactly what each service needs.</p>
+      <details>
+        <summary>API endpoints</summary>
+        <table>
+          <thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /healthz</code></td><td>Health check used by the load balancer; returns 503 if the database is down</td></tr>
+            <tr><td><code>POST /v1/user</code></td><td>Create an account (bcrypt-hashed password) and trigger the verification email</td></tr>
+            <tr><td><code>GET /v1/validateEmail</code></td><td>Verify an email address with the one-time token</td></tr>
+            <tr><td><code>GET · PUT /v1/user/:id</code></td><td>Read or update your own profile (Basic Auth)</td></tr>
+            <tr><td><code>POST · GET · PUT · PATCH · DELETE /v1/product</code></td><td>Product CRUD; writes require authentication</td></tr>
+            <tr><td><code>POST · GET · DELETE /v1/product/:id/image</code></td><td>Upload, list and delete product images stored in S3</td></tr>
+          </tbody>
+        </table>
+      </details>
     </section>
+
+    <div class="next">
+      <a href="../#projects">← All projects</a>
+      <a class="btn primary" href="../#contact">Get in touch</a>
+    </div>
   </main>
 
   <footer>
-    <div class="wrap">© 2026 Rutuja Dhatrak · <a href="mailto:dhatrak.r@northeastern.edu">dhatrak.r@northeastern.edu</a> · <a href="https://www.linkedin.com/in/rutuja-dhatrak">LinkedIn</a> · <a href="https://github.com/rutuja6814">GitHub</a></div>
+    <div class="wrap">
+      <span>© 2026 Rutuja Dhatrak</span>
+      <span><a href="https://github.com/rutuja6814">GitHub</a> · <a href="https://www.linkedin.com/in/rutuja-dhatrak">LinkedIn</a> · <a href="mailto:dhatrak.r@northeastern.edu">Email</a></span>
+    </div>
   </footer>
 </body>
 </html>
