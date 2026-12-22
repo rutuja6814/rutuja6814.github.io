@@ -23,6 +23,7 @@
   </nav>
 
   <main class="wrap">
+    <div class="cs-top band-dark bleed">
     <div class="crumbs"><a href="../#projects">Projects</a> / Traders ChatBot</div>
 
     <header class="cs-hero">
@@ -39,7 +40,7 @@
       </dl>
     </header>
 
-    <section style="padding-top:16px">
+    <section>
       <div class="stats">
         <div class="stat"><b>~5,900</b><span>QA pairs embedded and indexed in FAISS</span></div>
         <div class="stat"><b>4.9 / 5</b><span>answer correctness with RAG, vs 3.7 without</span></div>
@@ -47,8 +48,9 @@
         <div class="stat"><b>8 / 8</b><span>off-topic questions correctly declined</span></div>
       </div>
     </section>
+    </div>
 
-    <section>
+    <section class="band-tint bleed">
       <p class="eyebrow">System design</p>
       <h2>How it works</h2>
       <div class="diagram" role="img" aria-label="Offline: three QA datasets are cleaned and deduplicated, embedded with MiniLM, and stored in a FAISS index on disk. Online: a user question is embedded, FAISS returns the top 4 matching QA pairs, and a prompt with strict rules, recent chat, the retrieved context and optional backtest results is sent to a Groq-hosted LLM, which streams an answer with sources. The backtest pages download prices from Yahoo Finance and can pass their results to the chatbot.">
@@ -110,7 +112,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="band-white bleed">
       <p class="eyebrow">Evaluation</p>
       <h2>Measured, not eyeballed</h2>
       <div class="evalgrid">
@@ -146,7 +148,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="band-tint bleed">
       <p class="eyebrow">Engineering decisions</p>
       <h2>What I chose, and why</h2>
       <div class="decisions">
@@ -193,7 +195,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="band-white bleed">
       <p class="eyebrow">Features</p>
       <h2>Inside the app</h2>
       <div class="features">
@@ -228,7 +230,7 @@
       <p class="caption">Educational project. Backtests use historical prices and are not financial advice.</p>
     </section>
 
-    <section id="repos">
+    <section id="repos" class="band-tint bleed">
       <p class="eyebrow">Source</p>
       <h2>Repository</h2>
       <div class="repos">

@@ -367,3 +367,133 @@ td code { white-space: nowrap; }
 .chat .tool { justify-self: start; font: 500 11.5px/1.4 var(--mono); color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 10%, var(--surface)); border: 1px dashed color-mix(in srgb, var(--accent-2) 50%, transparent); padding: 7px 10px; border-radius: 8px; }
 .chat .note { justify-self: center; font-size: 11px; color: var(--faint); }
 @media (prefers-color-scheme: dark) { .chat .me { color: #0d1220; } }
+
+/* =====================================================================
+   v3 layout: full-width color bands, compact project grid, tighter rhythm
+   ===================================================================== */
+:root { --max: 1180px; --tint: #eef1f7; --band-white: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --tint: #11151e; --band-white: #0d1017; } }
+
+/* Full-bleed bands: the background is painted on a 100vw pseudo-element */
+html, body { overflow-x: clip; }
+.bleed { position: relative; isolation: isolate; }
+.bleed::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; }
+.band-tint::before {
+  background: radial-gradient(color-mix(in srgb, var(--faint) 24%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, var(--tint);
+}
+.band-white::before { background: var(--band-white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+.band-dark {
+  --bg: #0a0f1d; --surface: rgba(255,255,255,.045); --text: #eef1f7; --muted: #aab3c5; --faint: #7d879b;
+  --line: rgba(255,255,255,.12); --accent: #91a7ff; --accent-2: #3ee0b0; --accent-soft: rgba(145,167,255,.14);
+  --code-bg: rgba(255,255,255,.06);
+  color: var(--text);
+}
+.band-dark::before {
+  background:
+    radial-gradient(ellipse 50% 70% at 80% 5%, rgba(92,124,250,.30), transparent 60%),
+    radial-gradient(ellipse 45% 60% at 10% 100%, rgba(18,184,134,.20), transparent 60%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
+    #0a0f1d;
+}
+.band-dark .btn.primary { background: #fff; border-color: #fff; color: #0a0f1d; }
+.band-dark .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #0a0f1d; }
+.band-dark .terminal { border-color: rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.band-dark .status { background: rgba(62,224,176,.12); }
+
+/* Nav sits on the dark hero on the home page */
+.nav { background: color-mix(in srgb, var(--bg) 88%, transparent); }
+
+section { padding: 64px 0; }
+h2 { margin-bottom: 10px; }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
+.section-head .lead { font-size: 16px; }
+
+/* ---------- Home hero ---------- */
+.hero-band { padding: 0; }
+.hero { padding: 72px 0 48px; gap: 56px; }
+.hero h1 { color: #fff; }
+.hero-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line); padding: 26px 0 34px; gap: 16px;
+}
+.hero-stats div { display: flex; flex-direction: column; gap: 2px; }
+.hero-stats b { font-size: 28px; letter-spacing: -0.03em; line-height: 1.1;
+  background: linear-gradient(90deg, #fff, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-stats span { font-size: 14px; color: var(--muted); }
+
+/* ---------- Project grid ---------- */
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.pcard {
+  display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.pcard:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 2px 4px rgba(16,24,40,.05), 0 18px 40px rgba(16,24,40,.12); }
+.pcard .visual {
+  height: 210px; display: grid; place-items: center; padding: 18px; border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%),
+    radial-gradient(circle at 90% 95%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 55%),
+    radial-gradient(color-mix(in srgb, var(--faint) 30%, transparent) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--code-bg);
+}
+.pcard .visual svg { width: 100%; height: 100%; max-height: 176px; }
+.pcard .chat { font-size: 12px; gap: 7px; max-width: 320px; }
+.pcard .chat .msg { padding: 7px 11px; }
+.pcard .chat .tool { font-size: 10.5px; padding: 5px 8px; }
+.pcard .body { display: flex; flex-direction: column; padding: 22px 22px 24px; flex: 1; }
+.pcard .kicker { font: 600 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 10px; }
+.pcard h3 { font-size: 19px; line-height: 1.25; letter-spacing: -0.015em; margin-bottom: 8px; }
+.pcard .summary { color: var(--muted); font-size: 14.5px; margin: 0 0 14px; }
+.pcard .wins { gap: 7px; margin-bottom: 16px; }
+.pcard .wins li { font-size: 14px; grid-template-columns: 20px 1fr; }
+.pcard .wins li::before { width: 16px; height: 16px; background-size: 10px; }
+.pcard .tags { margin-bottom: 18px; }
+.pcard .tags li { font-size: 11.5px; padding: 5px 8px; }
+.pcard .actions { margin-top: auto; gap: 8px; }
+.pcard .actions .btn { padding: 9px 13px; font-size: 14px; }
+.solo { display: inline-block; margin-left: 6px; font: 600 10.5px/1 var(--mono); color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent-2) 12%, transparent); padding: 4px 7px; border-radius: 6px; vertical-align: 1px; letter-spacing: .04em; }
+
+/* ---------- Skills + education ---------- */
+.skills { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.skill { box-shadow: var(--shadow); }
+.skill.edu-card { background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%), var(--surface); }
+.skill.edu-card h5 { font-size: 16px; margin: 0 0 4px; }
+.skill.edu-card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+
+/* ---------- Contact ---------- */
+.cta { box-shadow: 0 20px 50px rgba(10,15,29,.25); }
+footer { background: transparent; }
+
+/* ---------- Case study bands ---------- */
+.cs-top { padding-bottom: 8px; }
+.cs-top .crumbs { padding-top: 28px; }
+.cs-top .cs-hero h1 { color: #fff; }
+.cs-top .glance { background: rgba(255,255,255,.04); }
+.cs-top .stat { background: rgba(255,255,255,.05); }
+.cs-top section { padding: 8px 0 48px; }
+.band-tint .diagram, .band-tint .decision, .band-tint .panel, .band-tint .repo, .band-tint details { box-shadow: var(--shadow); }
+main.wrap > .next { margin-top: 0; padding: 28px 0 8px; border-top: 0; }
+
+@media (max-width: 1040px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid .pcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .skills { grid-template-columns: repeat(2, 1fr); }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .projects-grid, .skills { grid-template-columns: 1fr; }
+  .hero { padding: 48px 0 36px; }
+  section { padding: 48px 0; }
+}
+
+/* Dark glass nav on every page, to sit on the dark headers */
+.nav { background: rgba(10, 15, 29, .82); border-bottom-color: rgba(255,255,255,.08); }
+.nav .brand { color: #fff; }
+.nav ul a { color: #aab3c5; }
+.nav ul a:hover { color: #fff; }
+.nav ul a.btn { color: #fff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
+.nav ul a.btn:hover { border-color: #fff; }

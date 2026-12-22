@@ -18,7 +18,6 @@
       <ul>
         <li><a href="#projects">Projects</a></li>
         <li class="hide-sm"><a href="#skills">Skills</a></li>
-        <li class="hide-sm"><a href="#education">Education</a></li>
         <li><a class="btn sm" href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -26,7 +25,8 @@
 
   <main class="wrap">
     <!-- Hero -->
-    <header class="hero">
+    <header class="hero-band band-dark bleed">
+      <div class="hero">
       <div>
         <div class="status"><span class="dot"></span>Open to full-time roles</div>
         <h1>Rutuja Dhatrak</h1>
@@ -54,15 +54,27 @@
         <div class="bar"><i></i><i></i><i></i><span>~/tf-aws-infra</span></div>
 <pre><span class="line" style="animation-delay:.3s"><span class="p">$</span> terraform apply</span><span class="line" style="animation-delay:1.0s"><span class="g">  + aws_vpc.main</span>              <span class="d">created</span></span><span class="line" style="animation-delay:1.3s"><span class="g">  + module.alb.aws_lb</span>         <span class="d">created</span></span><span class="line" style="animation-delay:1.6s"><span class="g">  + module.asg</span> <span class="y">(1–5 × EC2)</span>    <span class="d">created</span></span><span class="line" style="animation-delay:1.9s"><span class="g">  + module.rds.postgres</span>       <span class="d">created</span></span><span class="line" style="animation-delay:2.2s"><span class="g">  + module.sns → lambda</span>       <span class="d">created</span></span><span class="line" style="animation-delay:2.6s"><span class="ok">Apply complete!</span></span><span class="line" style="animation-delay:3.2s"> </span><span class="line" style="animation-delay:3.4s"><span class="p">$</span> curl -I https://app/healthz</span><span class="line" style="animation-delay:4.0s"><span class="ok">HTTP/1.1 200 OK</span></span><span class="line" style="animation-delay:4.4s"><span class="p">$</span> <span class="cursor"></span></span></pre>
       </div>
+      </div>
+      <div class="hero-stats">
+        <div><b>3</b><span>end-to-end projects</span></div>
+        <div><b>9</b><span>Terraform modules on AWS</span></div>
+        <div><b>4.9 / 5</b><span>RAG answer score, measured</span></div>
+        <div><b>39</b><span>REST endpoints shipped</span></div>
+      </div>
     </header>
 
     <!-- Projects -->
-    <section id="projects">
-      <p class="eyebrow">Featured work</p>
-      <h2>Projects</h2>
-
-      <article class="feature">
-        <div class="visual" aria-hidden="true">
+    <section id="projects" class="band-tint bleed">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Featured work</p>
+          <h2>Projects</h2>
+        </div>
+        <p class="lead">Three end-to-end builds across cloud infrastructure, GenAI and full-stack development.</p>
+      </div>
+      <div class="projects-grid">
+        <article class="pcard">
+          <div class="visual" aria-hidden="true">
           <svg class="mini" viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
             <rect class="z" x="96" y="14" width="210" height="242" rx="12"/>
             <text x="108" y="32" font-size="10.5" style="fill:var(--faint)">AWS VPC</text>
@@ -88,28 +100,25 @@
             <path class="a" d="M369 70 V100"/><path class="flow" d="M369 70 V100"/>
             <path class="a" d="M294 100 L326 200"/>
           </svg>
-        </div>
-        <div class="body">
-          <div class="kicker">AWS · Infrastructure as Code · CI/CD</div>
-          <h3>Cloud-Native Web Application on AWS</h3>
-          <p class="summary">A production-style REST API with its whole AWS environment defined in Terraform and shipped through an automated build-and-deploy pipeline.</p>
-          <ul class="wins">
-            <li><span>Provisioned the full environment with <b>9 Terraform modules</b>: VPC, load balancer, auto scaling, RDS, S3, SNS, Lambda and DNS</span></li>
-            <li><span><b>Zero-downtime deploys</b>: every merge builds a Packer AMI and rolls it out through an Auto Scaling instance refresh</span></li>
-            <li><span><b>Event-driven email verification</b> that runs separately from the API, using SNS → Lambda</span></li>
-          </ul>
-          <ul class="tags">
-            <li>Terraform</li><li>AWS</li><li>Packer</li><li>GitHub Actions</li><li>Node.js</li><li>PostgreSQL</li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="projects/cloud-native-webapp.html">Read case study →</a>
-            <a class="btn" href="https://github.com/rutuja6814/webapp-fork-01">View code</a>
           </div>
-        </div>
-      </article>
-
-      <article class="feature">
-        <div class="visual" aria-hidden="true">
+          <div class="body">
+            <div class="kicker">Cloud · DevOps</div>
+            <h3>Cloud-Native Web App on AWS</h3>
+            <p class="summary">A production-style REST API whose entire AWS environment is Terraform, shipped by an automated pipeline.</p>
+            <ul class="wins">
+              <li><span><b>9 Terraform modules</b>: VPC, ALB, auto scaling, RDS, S3, SNS, Lambda, DNS</span></li>
+              <li><span><b>Zero-downtime deploys</b> via Packer AMIs and rolling instance refresh</span></li>
+              <li><span><b>Event-driven email</b> with SNS → Lambda</span></li>
+            </ul>
+            <ul class="tags"><li>Terraform</li><li>AWS</li><li>Packer</li><li>GitHub Actions</li><li>Node.js</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="projects/cloud-native-webapp.html">Case study →</a>
+              <a class="btn" href="https://github.com/rutuja6814/webapp-fork-01">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="pcard">
+          <div class="visual" aria-hidden="true">
           <svg class="mini" viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
             <rect class="n" x="14" y="20" width="250" height="40" rx="12"/>
             <text x="30" y="45" font-size="12">Why did my pairs trade lose money?</text>
@@ -132,61 +141,59 @@
             <rect x="18" y="232" width="285" height="14" rx="7" style="fill:var(--faint);opacity:.55"/>
             <text x="402" y="262" font-size="11" text-anchor="end" style="fill:var(--muted)">no RAG 3.7</text>
           </svg>
-        </div>
-        <div class="body">
-          <div class="kicker">GenAI · RAG · Python · Solo project</div>
-          <h3>Traders ChatBot: RAG Assistant &amp; Backtests</h3>
-          <p class="summary">A chatbot that answers trading questions from a curated knowledge base instead of guessing, plus two backtests on real market data that the bot can explain.</p>
-          <ul class="wins">
-            <li><span><b>RAG over ~5,900 QA pairs</b>: MiniLM embeddings, FAISS search and a Groq-hosted LLM, with sources shown for every answer</span></li>
-            <li><span><b>Measured</b> with an automated test suite: correctness <b>4.9/5 vs 3.7</b> without retrieval, and every off-topic question declined</span></li>
-            <li><span><b>Pairs-trading</b> (cointegration) and <b>trend-following</b> backtests, with Sharpe ratio, drawdown and buy-and-hold comparison</span></li>
-          </ul>
-          <ul class="tags">
-            <li>Python</li><li>FAISS</li><li>sentence-transformers</li><li>Groq</li><li>Streamlit</li><li>statsmodels</li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="projects/traders-chatbot.html">Read case study →</a>
-            <a class="btn" href="https://github.com/rutuja6814/Traders-ChatBot">View code</a>
           </div>
-        </div>
-      </article>
-
-      <article class="feature">
-        <div class="visual" aria-hidden="true">
+          <div class="body">
+            <div class="kicker">GenAI · RAG</div>
+            <h3>Traders ChatBot <span class="solo">SOLO</span></h3>
+            <p class="summary">A RAG assistant that answers from a curated knowledge base, plus two backtests on real market data.</p>
+            <ul class="wins">
+              <li><span><b>RAG over ~5,900 QA pairs</b> with FAISS and a Groq LLM</span></li>
+              <li><span><b>4.9/5 answer score</b> vs 3.7 without retrieval, measured</span></li>
+              <li><span><b>Pairs-trading and trend backtests</b> the bot can explain</span></li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>FAISS</li><li>Groq</li><li>Streamlit</li><li>statsmodels</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="projects/traders-chatbot.html">Case study →</a>
+              <a class="btn" href="https://github.com/rutuja6814/Traders-ChatBot">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="pcard">
+          <div class="visual" aria-hidden="true">
           <div class="chat">
             <div class="msg me">I spent $12 on lunch today</div>
             <div class="tool">→ create_transaction({ type: "expense", category: "Food", amount: 12 })</div>
             <div class="msg bot">✅ Added a $12 Food expense. You've used 64% of this month's food budget.</div>
             <div class="note">Example of the assistant's tool calling</div>
           </div>
-        </div>
-        <div class="body">
-          <div class="kicker">Full-stack · MERN · AI agent · Solo project</div>
-          <h3>FinFlow: Finance App with an AI Assistant</h3>
-          <p class="summary">A full-stack budgeting app where the AI assistant can actually do things: it reads your real numbers and adds transactions or budgets when you ask in plain English.</p>
-          <ul class="wins">
-            <li><span><b>LLM function calling</b> with 4 tools, run safely on the server against each user's own data in MongoDB</span></li>
-            <li><span><b>Secure auth</b>: JWT plus Google OAuth, role-based admin routes, and read-only account restriction, all as middleware</span></li>
-            <li><span><b>39 REST endpoints</b> documented in Swagger, behind a 10-page React app with an admin console</span></li>
-          </ul>
-          <ul class="tags">
-            <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>OpenAI API</li><li>JWT</li>
-          </ul>
-          <div class="actions">
-            <a class="btn primary" href="projects/finflow.html">Read case study →</a>
-            <a class="btn" href="https://github.com/rutuja6814/FinFlow">View code</a>
           </div>
-        </div>
-      </article>
-
-      <div class="coming">More projects coming soon.</div>
+          <div class="body">
+            <div class="kicker">Full-stack · AI agent</div>
+            <h3>FinFlow <span class="solo">SOLO</span></h3>
+            <p class="summary">A MERN budgeting app whose AI assistant reads your real numbers and acts on them from plain-English chat.</p>
+            <ul class="wins">
+              <li><span><b>LLM function calling</b>: 4 tools run safely server-side</span></li>
+              <li><span><b>JWT + Google OAuth</b>, admin roles, read-only accounts</span></li>
+              <li><span><b>39 REST endpoints</b> in Swagger, 10-page React app</span></li>
+            </ul>
+            <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>OpenAI</li></ul>
+            <div class="actions">
+              <a class="btn primary" href="projects/finflow.html">Case study →</a>
+              <a class="btn" href="https://github.com/rutuja6814/FinFlow">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- Skills -->
-    <section id="skills">
-      <p class="eyebrow">Toolbox</p>
-      <h2>Skills</h2>
+    <section id="skills" class="band-white bleed">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Toolbox</p>
+          <h2>Skills &amp; education</h2>
+        </div>
+      </div>
       <div class="skills">
         <div class="skill">
           <h4><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19Z"/></svg></span>Cloud (AWS)</h4>
@@ -208,24 +215,16 @@
           <h4><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span>GenAI &amp; Data</h4>
           <ul class="tags"><li>RAG</li><li>LLM function calling</li><li>LLM APIs (OpenAI, Groq)</li><li>Prompt engineering</li><li>LLM evaluation</li><li>sentence-transformers</li><li>FAISS</li><li>pandas</li><li>statsmodels</li><li>Streamlit</li></ul>
         </div>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education">
-      <p class="eyebrow">Background</p>
-      <h2>Education</h2>
-      <div class="edu">
-        <div>
-          <h3>Northeastern University, Boston</h3>
-          <p>Master of Science in Information Systems · Coursework includes Network Structures &amp; Cloud Computing</p>
+        <div class="skill edu-card">
+          <h4><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>Education</h4>
+          <h5>Northeastern University, Boston</h5>
+          <p>MS in Information Systems · Dec 2026<br>Coursework: Network Structures &amp; Cloud Computing</p>
         </div>
-        <span class="when">Dec 2026</span>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact">
+    <section id="contact" class="band-tint bleed">
       <div class="cta">
         <h2>Let's talk</h2>
         <p>I'm looking for full-time Cloud, SRE and Software Engineering roles. I'd love to hear about your team.</p>
@@ -241,7 +240,7 @@
   <footer>
     <div class="wrap">
       <span>© 2026 Rutuja Dhatrak</span>
-      <span><a href="https://github.com/rutuja6814">GitHub</a> · <a href="https://www.linkedin.com/in/rutuja-dhatrak">LinkedIn</a></span>
+      <span><a href="https://github.com/rutuja6814">GitHub</a> · <a href="https://www.linkedin.com/in/rutuja-dhatrak">LinkedIn</a> · <a href="mailto:dhatrak.r@northeastern.edu">Email</a></span>
     </div>
   </footer>
 </body>

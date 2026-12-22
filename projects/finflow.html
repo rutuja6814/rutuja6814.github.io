@@ -23,6 +23,7 @@
   </nav>
 
   <main class="wrap">
+    <div class="cs-top band-dark bleed">
     <div class="crumbs"><a href="../#projects">Projects</a> / FinFlow</div>
 
     <header class="cs-hero">
@@ -39,7 +40,7 @@
       </dl>
     </header>
 
-    <section style="padding-top:16px">
+    <section>
       <div class="stats">
         <div class="stat"><b>4</b><span>tools the AI assistant can call on your data</span></div>
         <div class="stat"><b>39</b><span>REST endpoints, documented with Swagger</span></div>
@@ -47,8 +48,9 @@
         <div class="stat"><b>10</b><span>app pages, including a full admin console</span></div>
       </div>
     </section>
+    </div>
 
-    <section>
+    <section class="band-tint bleed">
       <p class="eyebrow">System design</p>
       <h2>Architecture</h2>
       <div class="diagram" role="img" aria-label="A React single-page app sends requests with a JWT to an Express API. Each request passes through middleware for authentication, admin role checks, account restriction, input validation and file uploads, then reaches controllers that read and write MongoDB through Mongoose models for users, transactions and budgets. Google OAuth through Passport handles Google sign-in. The chatbot controller calls the OpenAI API with four tool definitions; when the model asks for a tool, the server runs it against MongoDB for that user and sends the result back to the model for the final reply.">
@@ -118,7 +120,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="band-white bleed">
       <p class="eyebrow">The AI assistant</p>
       <h2>How a chat message becomes a real action</h2>
       <ol class="pipeline">
@@ -135,7 +137,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="band-tint bleed">
       <p class="eyebrow">Engineering decisions</p>
       <h2>What I chose, and why</h2>
       <div class="decisions">
@@ -182,7 +184,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="band-white bleed">
       <p class="eyebrow">Features</p>
       <h2>Inside the app</h2>
       <div class="features">
@@ -218,7 +220,7 @@
       </div>
     </section>
 
-    <section id="repos">
+    <section id="repos" class="band-tint bleed">
       <p class="eyebrow">Source</p>
       <h2>Repository</h2>
       <div class="repos">

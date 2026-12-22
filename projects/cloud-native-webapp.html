@@ -23,6 +23,7 @@
   </nav>
 
   <main class="wrap">
+    <div class="cs-top band-dark bleed">
     <div class="crumbs"><a href="../#projects">Projects</a> / Cloud-Native Web Application</div>
 
     <header class="cs-hero">
@@ -39,7 +40,7 @@
       </dl>
     </header>
 
-    <section style="padding-top:16px">
+    <section>
       <div class="stats">
         <div class="stat"><b>9</b><span>Terraform modules for the whole environment</span></div>
         <div class="stat"><b>1 → 5</b><span>EC2 instances, auto scaled on CPU</span></div>
@@ -47,8 +48,9 @@
         <div class="stat"><b>5</b><span>GitHub Actions workflows across 3 repos</span></div>
       </div>
     </section>
+    </div>
 
-    <section>
+    <section class="band-tint bleed">
       <p class="eyebrow">System design</p>
       <h2>Architecture</h2>
       <div class="diagram" role="img" aria-label="Users reach Route 53 and an HTTPS Application Load Balancer, which forwards to an EC2 Auto Scaling group in public subnets. Instances use RDS PostgreSQL in private subnets and an S3 bucket for images, and publish sign-up events to SNS, which triggers a Lambda function that sends verification email via SendGrid. CloudWatch collects logs and metrics and drives scaling alarms.">
@@ -130,7 +132,7 @@
       <p class="caption">Every AWS resource shown (network, compute, database, storage, messaging, DNS, alarms) is created by Terraform. Nothing is clicked together in the console.</p>
     </section>
 
-    <section>
+    <section class="band-white bleed">
       <p class="eyebrow">Engineering decisions</p>
       <h2>What I chose, and why</h2>
       <div class="decisions">
@@ -177,7 +179,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="band-tint bleed">
       <p class="eyebrow">Delivery</p>
       <h2>From pull request to production</h2>
       <ol class="pipeline">
@@ -189,7 +191,7 @@
       </ol>
     </section>
 
-    <section id="repos">
+    <section id="repos" class="band-white bleed">
       <p class="eyebrow">Source</p>
       <h2>The three repositories</h2>
       <div class="repos">
@@ -211,7 +213,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="band-tint bleed">
       <details>
         <summary>API endpoints</summary>
         <table>
