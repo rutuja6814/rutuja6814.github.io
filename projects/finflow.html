@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinFlow: Finance App with an AI Assistant · Rutuja Dhatrak</title>
+  <meta name="description" content="Case study: a full-stack MERN finance app with JWT and Google sign-in, role-based admin tools, and an AI assistant that uses OpenAI function calling to work with the user's real data.">
+  <meta property="og:title" content="FinFlow: Finance App with an AI Assistant · Rutuja Dhatrak">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ERD%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="../"><span class="mark">RD</span>Rutuja Dhatrak</a>
+      <ul>
+        <li><a href="../#projects">Projects</a></li>
+        <li class="hide-sm"><a href="../#skills">Skills</a></li>
+        <li><a class="btn sm" href="../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="crumbs"><a href="../#projects">Projects</a> / FinFlow</div>
+
+    <header class="cs-hero">
+      <h1>FinFlow: a Student Finance App with an AI Assistant</h1>
+      <p class="lead">A full-stack web app for tracking spending, setting budgets and uploading receipts. Its AI assistant doesn't just give generic tips: it uses <b>LLM function calling</b> to read your real numbers and to add transactions or budgets when you ask in plain English. Admins get tools to manage users, freeze accounts and approve AI access.</p>
+      <ul class="tags">
+        <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Mongoose</li><li>OpenAI API</li><li>JWT</li><li>Google OAuth</li><li>Swagger</li><li>Bootstrap</li>
+      </ul>
+      <dl class="glance">
+        <div><dt>Type</dt><dd>Full-stack MERN web app</dd></div>
+        <div><dt>Frontend</dt><dd>React 18 · React Router · Bootstrap</dd></div>
+        <div><dt>Backend</dt><dd>Express · MongoDB · OpenAI</dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/rutuja6814/FinFlow">GitHub repository ↗</a></dd></div>
+      </dl>
+    </header>
+
+    <section style="padding-top:16px">
+      <div class="stats">
+        <div class="stat"><b>4</b><span>tools the AI assistant can call on your data</span></div>
+        <div class="stat"><b>36</b><span>REST endpoints, documented with Swagger</span></div>
+        <div class="stat"><b>2</b><span>sign-in methods: email + password, and Google</span></div>
+        <div class="stat"><b>10</b><span>app pages, including a full admin console</span></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">System design</p>
+      <h2>Architecture</h2>
+      <div class="diagram" role="img" aria-label="A React single-page app sends requests with a JWT to an Express API. Each request passes through middleware for authentication, admin role checks, account restriction, input validation and file uploads, then reaches controllers that read and write MongoDB through Mongoose models for users, transactions and budgets. Google OAuth through Passport handles Google sign-in. The chatbot controller calls the OpenAI API with four tool definitions; when the model asks for a tool, the server runs it against MongoDB for that user and sends the result back to the model for the final reply.">
+        <svg viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+
+          <!-- Client -->
+          <rect class="box hl" x="20" y="120" width="160" height="96" rx="10"/>
+          <text x="100" y="148" text-anchor="middle" font-size="14" font-weight="600">React SPA</text>
+          <text x="100" y="168" text-anchor="middle" class="small">10 pages · React Router</text>
+          <text x="100" y="185" text-anchor="middle" class="small">Axios + JWT interceptor</text>
+          <text x="100" y="202" text-anchor="middle" class="small">protected routes</text>
+
+          <!-- API zone -->
+          <rect class="zone" x="220" y="20" width="420" height="340" rx="12"/>
+          <text x="236" y="40" class="zone-label">Express API (Node.js)</text>
+
+          <rect class="box" x="240" y="56" width="380" height="52" rx="8"/>
+          <text x="430" y="78" text-anchor="middle" font-size="13.5" font-weight="600">Middleware chain</text>
+          <text x="430" y="96" text-anchor="middle" class="small">JWT auth → admin role → restriction → validation → Multer upload</text>
+
+          <rect class="box" x="240" y="132" width="116" height="52" rx="8"/>
+          <text x="298" y="156" text-anchor="middle" font-size="13" font-weight="600">Auth</text>
+          <text x="298" y="173" text-anchor="middle" class="small">bcrypt · JWT</text>
+          <rect class="box" x="372" y="132" width="116" height="52" rx="8"/>
+          <text x="430" y="156" text-anchor="middle" font-size="13" font-weight="600">Transactions</text>
+          <text x="430" y="173" text-anchor="middle" class="small">+ receipts · stats</text>
+          <rect class="box" x="504" y="132" width="116" height="52" rx="8"/>
+          <text x="562" y="156" text-anchor="middle" font-size="13" font-weight="600">Budgets</text>
+          <text x="562" y="173" text-anchor="middle" class="small">live spent / limit</text>
+          <rect class="box" x="240" y="200" width="116" height="52" rx="8"/>
+          <text x="298" y="224" text-anchor="middle" font-size="13" font-weight="600">Admin</text>
+          <text x="298" y="241" text-anchor="middle" class="small">users · stats</text>
+          <rect class="box" x="372" y="200" width="116" height="52" rx="8"/>
+          <text x="430" y="224" text-anchor="middle" font-size="13" font-weight="600">Access requests</text>
+          <text x="430" y="241" text-anchor="middle" class="small">AI approval</text>
+          <rect class="box hl" x="504" y="200" width="116" height="52" rx="8"/>
+          <text x="562" y="224" text-anchor="middle" font-size="13" font-weight="600">Chatbot</text>
+          <text x="562" y="241" text-anchor="middle" class="small">tool calling</text>
+
+          <rect class="box" x="240" y="284" width="380" height="54" rx="8"/>
+          <text x="430" y="306" text-anchor="middle" font-size="13.5" font-weight="600">MongoDB (Mongoose)</text>
+          <text x="430" y="324" text-anchor="middle" class="small">User · Transaction · Budget</text>
+          <path class="arrow" d="M430 252 V282"/>
+          <path class="arrow" d="M430 108 V130"/>
+
+          <path class="arrow" d="M180 168 H238"/>
+          <text x="206" y="158" text-anchor="middle" class="small">HTTPS</text>
+
+          <!-- External -->
+          <rect class="box" x="690" y="56" width="170" height="58" rx="8"/>
+          <text x="775" y="81" text-anchor="middle" font-size="14" font-weight="600">Google OAuth</text>
+          <text x="775" y="100" text-anchor="middle" class="small">via Passport</text>
+          <path class="arrow" d="M298 132 V120 H660 V86 H688"/>
+
+          <rect class="box hl" x="690" y="196" width="170" height="62" rx="8"/>
+          <text x="775" y="221" text-anchor="middle" font-size="14" font-weight="600">OpenAI API</text>
+          <text x="775" y="240" text-anchor="middle" class="small">function calling · 4 tools</text>
+          <path class="arrow" d="M620 220 H688"/>
+          <path class="arrow" d="M688 236 H622"/>
+
+          <rect class="box" x="690" y="292" width="170" height="46" rx="8"/>
+          <text x="775" y="320" text-anchor="middle" font-size="13.5" font-weight="600">Swagger UI /api-docs</text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">The AI assistant</p>
+      <h2>How a chat message becomes a real action</h2>
+      <ol class="pipeline">
+        <li><h3>You ask</h3><p>"I spent $12 on lunch" or "Am I over budget on food?"</p></li>
+        <li><h3>Model picks a tool</h3><p>The server sends your message, recent chat and 4 tool definitions to the LLM</p></li>
+        <li><h3>Server runs it</h3><p>The tool runs against MongoDB for your account only, with checks such as no duplicate budgets</p></li>
+        <li><h3>Result goes back</h3><p>The tool's result is returned to the model as a tool message</p></li>
+        <li><h3>Plain-English reply</h3><p>The model answers using your actual numbers, and the UI shows the action taken</p></li>
+      </ol>
+      <div class="features" style="margin-top:28px">
+        <div class="panel"><h3><code>create_transaction</code></h3><ul><li>Logs income or an expense, with category, amount and description</li></ul></div>
+        <div class="panel"><h3><code>create_budget</code></h3><ul><li>Sets a monthly limit for a category, and refuses a duplicate for the same period</li></ul></div>
+        <div class="panel"><h3><code>get_financial_summary</code> · <code>get_budget_status</code></h3><ul><li>Balance, income, expenses, recent transactions, and how much of each budget is used</li></ul></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">Engineering decisions</p>
+      <h2>What I chose, and why</h2>
+      <div class="decisions">
+        <div class="decision">
+          <div class="num">01</div>
+          <div>
+            <h3>Function calling instead of a plain chatbot</h3>
+            <p>The assistant is given 4 tools it can call. The model decides when a tool is needed and which arguments to use, and the server does the work.</p>
+            <p class="why"><b>Why</b>A plain chatbot can only give generic advice. With tools, answers are based on the user's real transactions, and users can add data just by chatting.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <div class="num">02</div>
+          <div>
+            <h3>The model never touches the database</h3>
+            <p>Tool calls are executed by server code that always uses the logged-in user's ID from the verified JWT, not anything the model says. Business rules, such as one budget per category per period, are checked before saving.</p>
+            <p class="why"><b>Why</b>LLM output can't be fully trusted. Keeping data access in normal, tested server code means a confused or manipulated model can't read or change another user's data.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <div class="num">03</div>
+          <div>
+            <h3>Layered access control as middleware</h3>
+            <p>Every protected route verifies a JWT. Admin routes also require the admin role. A separate restriction middleware lets admins make an account read-only: GET requests still work, but any write returns <code>403</code>.</p>
+            <p class="why"><b>Why</b>Admins can stop misuse without deleting someone's account or data. Each rule lives in one reusable place instead of being repeated in every controller.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <div class="num">04</div>
+          <div>
+            <h3>AI access by approval</h3>
+            <p>Users request access to the assistant. Admins approve or deny the request from the console, and each user's status moves through none → pending → approved or denied.</p>
+            <p class="why"><b>Why</b>Every LLM call costs money. An approval step keeps API spending under control as the user base grows.</p>
+          </div>
+        </div>
+        <div class="decision">
+          <div class="num">05</div>
+          <div>
+            <h3>Budget progress computed live, not stored</h3>
+            <p>"Spent" is calculated from the transactions that fall inside each budget's date range whenever budgets are loaded. The UI flags budgets nearing the limit or over it.</p>
+            <p class="why"><b>Why</b>There's no running total to fall out of sync when a transaction is edited or deleted, so the numbers are always right.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">Features</p>
+      <h2>Inside the app</h2>
+      <div class="features">
+        <div class="panel">
+          <h3>For users</h3>
+          <ul>
+            <li>Sign up with email and password (bcrypt-hashed), or sign in with Google</li>
+            <li>Add, edit and filter transactions by type, category and date</li>
+            <li>Attach receipts (JPG, PNG or PDF, up to 5 MB)</li>
+            <li>Category budgets with progress bars</li>
+            <li>Dashboard, analytics and profile pages</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>For admins</h3>
+          <ul>
+            <li>View, promote and delete users</li>
+            <li>Make an account read-only, or restore it</li>
+            <li>Approve or deny AI assistant access</li>
+            <li>System-wide stats, plus all transactions and budgets</li>
+            <li>Export a financial report</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>API quality</h3>
+          <ul>
+            <li>36 REST endpoints across 6 modules</li>
+            <li>Interactive Swagger docs at <code>/api-docs</code></li>
+            <li>Input validation with express-validator</li>
+            <li>Central error handler and consistent JSON responses</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="repos">
+      <p class="eyebrow">Source</p>
+      <h2>Repository</h2>
+      <div class="repos">
+        <a class="repo" href="https://github.com/rutuja6814/FinFlow">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>FinFlow</h3>
+          <p>Express API (models, controllers, routes, middleware, Swagger config) and the React frontend in <code>finflow-react/</code>, with setup instructions.</p>
+          <span class="lang"><i style="background:#f1e05a"></i>JavaScript</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="next">
+      <a href="traders-chatbot.html">← Traders ChatBot</a>
+      <a class="btn primary" href="../#contact">Get in touch</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Rutuja Dhatrak</span>
+      <span><a href="https://github.com/rutuja6814">GitHub</a> · <a href="https://www.linkedin.com/in/rutuja-dhatrak">LinkedIn</a> · <a href="mailto:dhatrak.r@northeastern.edu">Email</a></span>
+    </div>
+  </footer>
+</body>
+</html>

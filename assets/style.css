@@ -358,3 +358,12 @@ td code { white-space: nowrap; }
 @media (max-width: 900px) {
   .evalgrid, .features { grid-template-columns: 1fr; }
 }
+
+/* ---------- Chat mock ---------- */
+.chat { display: grid; gap: 10px; width: 100%; max-width: 400px; font-size: 13.5px; }
+.chat .msg { padding: 10px 14px; border-radius: 14px; line-height: 1.45; max-width: 85%; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+.chat .me { justify-self: end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+.chat .bot { justify-self: start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.chat .tool { justify-self: start; font: 500 11.5px/1.4 var(--mono); color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 10%, var(--surface)); border: 1px dashed color-mix(in srgb, var(--accent-2) 50%, transparent); padding: 7px 10px; border-radius: 8px; }
+.chat .note { justify-self: center; font-size: 11px; color: var(--faint); }
+@media (prefers-color-scheme: dark) { .chat .me { color: #0d1220; } }
